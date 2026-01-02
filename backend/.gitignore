@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs and diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Env and secrets
+.env
+.env.*
+*.env
+*.env.*
+config/aws-config.js
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-generated
+Thumbs.db
+.DS_Store
+
+# Coverage
+coverage/
+
+# Misc
+*.local
