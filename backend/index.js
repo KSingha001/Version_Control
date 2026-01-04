@@ -9,6 +9,8 @@ const { pullRepo } = require('./controllers/pull');
 const { revertRepo } = require('./controllers/revert');
 
 yargs(hideBin(process.argv))
+    .command("start", "Starts a new server", {}, startServer)
+
     .command('init', 'Initialise a new repository', {}, initRepo)
     
     .command(
@@ -20,7 +22,9 @@ yargs(hideBin(process.argv))
                 type: 'string'
             });
         }, 
-        addRepo)
+        (argv) => {
+            addRepo(argv.file);
+        })
     
     .command(
         'commit <message>', 
@@ -31,7 +35,9 @@ yargs(hideBin(process.argv))
                 type: 'string'
             });
         }, 
-        commitRepo)
+        (argv) => {
+            commitRepo(argv.message);
+        })
 
     .command('push', 'Push commits to S3', {}, pushRepo)
 
@@ -46,7 +52,15 @@ yargs(hideBin(process.argv))
                 type: 'string'
             });
         }, 
-        revertRepo)
+        (argv) => {
+            revertRepo(argv.commitID);
+        }
+    )
 
     .demandCommand(1, 'You need at least one command')
     .help().argv
+
+
+function startServer() {
+    console.log("Server logic called");
+}
